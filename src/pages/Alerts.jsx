@@ -1091,7 +1091,7 @@ export default function Alerts() {
               <nav className="dashboard-nav">
                 <Link to="/dashboard">Dashboard</Link>
                 <Link to="/subscriptions">Subscriptions</Link>
-                <Link to="/dashboard#analytics">Insights</Link>
+                <Link to="/insights">Insights</Link>
                 <Link to="/alerts" className="active">Alerts</Link>
               </nav>
 
@@ -1670,7 +1670,7 @@ export default function Alerts() {
                 <div className="footer-links">
                   <Link to="/dashboard">Dashboard</Link>
                   <Link to="/subscriptions">Subscriptions</Link>
-                  <Link to="/dashboard#analytics">Insights</Link>
+                  <Link to="/insights">Insights</Link>
                   <Link to="/alerts">Alerts</Link>
                   <Link to="/profile">My account</Link>
                 </div>

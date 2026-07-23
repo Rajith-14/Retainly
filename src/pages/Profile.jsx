@@ -1013,7 +1013,7 @@ export default function Profile() {
                 <Link to="/subscriptions">
                   Subscriptions
                 </Link>
-                <Link to="/dashboard#analytics">
+                <Link to="/insights">
                   Insights
                 </Link>
                 <Link to="/alerts">Alerts</Link>
@@ -1534,7 +1534,7 @@ export default function Profile() {
                   <Link to="/subscriptions">
                     Subscriptions
                   </Link>
-                  <Link to="/dashboard#analytics">
+                  <Link to="/insights">
                     Insights
                   </Link>
                   <Link to="/alerts">Alerts</Link>

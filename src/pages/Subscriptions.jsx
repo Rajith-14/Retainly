@@ -3442,7 +3442,7 @@ export default function Subscriptions() {
                 </Link>
 
 
-                <Link to="/dashboard#analytics">
+                <Link to="/insights">
 
                   Insights
 
@@ -4118,6 +4118,14 @@ export default function Subscriptions() {
                                           )
                                         }
 
+                                        {" "}to{" "}
+
+                                        {
+                                          money(
+                                            subscription.amount
+                                          )
+                                        }
+
                                       </div>
 
                                     )
@@ -4400,7 +4408,7 @@ export default function Subscriptions() {
                   </Link>
 
 
-                  <Link to="/dashboard#analytics">
+                  <Link to="/insights">
 
                     Insights
 

@@ -85,82 +85,34 @@ function removeStoredBudget() {
 
 
 // ============================================================
-// PRICE HISTORY STORAGE (client-side only — used to detect
-// price hikes by comparing each subscription's amount against
-// the amount we saw the last time this page loaded. Keyed by
-// subscription id, falling back to name if no id is present.)
+// PRICE HIKES (backend-detected — the amount comparison happens
+// server-side, against the subscription's actual last-known
+// amount in the database, every time a Gmail/statement re-scan
+// runs. Each subscription already carries its own previousAmount
+// when a hike was detected, so this just picks those out — no
+// client-side/localStorage guessing needed.)
 // ============================================================
 
-const PRICE_HISTORY_KEY = 'retainly_price_history'
-
-function readPriceHistory() {
-
-  try {
-
-    const raw = window.localStorage.getItem(PRICE_HISTORY_KEY)
-
-    const parsed = raw ? JSON.parse(raw) : {}
-
-    return parsed && typeof parsed === 'object' ? parsed : {}
-
-  } catch (err) {
-
-    return {}
-
-  }
-
-}
-
-function writePriceHistory(history) {
-
-  try {
-
-    window.localStorage.setItem(
-      PRICE_HISTORY_KEY,
-      JSON.stringify(history)
-    )
-
-  } catch (err) {
-
-    // Storage unavailable — price-hike detection just won't
-    // persist across sessions this time.
-  }
-
-}
-
-function priceHistoryKeyFor(sub) {
-
-  return String(sub.id ?? sub._id ?? sub.name ?? '')
-
-}
-
-// Compares fresh subscriptions against the last-seen amounts
-// in localStorage and returns the ones whose price went up.
 function detectPriceHikes(subs) {
-
-  const history = readPriceHistory()
-
-  const nextHistory = { ...history }
 
   const hikes = []
 
   subs.forEach(s => {
 
-    const key = priceHistoryKeyFor(s)
+    const previousAmount =
 
-    if (!key) return
+      s.previousAmount !== null &&
+      s.previousAmount !== undefined
+
+        ? Number(s.previousAmount)
+
+        : null
+
+    if (previousAmount === null) return
 
     const currentAmount = Number(s.amount || 0)
 
-    const previousAmount = history[key]
-
-    if (
-
-      typeof previousAmount === 'number' &&
-
-      currentAmount > previousAmount
-
-    ) {
+    if (currentAmount > previousAmount) {
 
       const delta = currentAmount - previousAmount
 
@@ -183,11 +135,7 @@ function detectPriceHikes(subs) {
 
     }
 
-    nextHistory[key] = currentAmount
-
   })
-
-  writePriceHistory(nextHistory)
 
   return hikes.sort((a, b) => b.delta - a.delta)
 
@@ -3169,8 +3117,9 @@ export default function Insights() {
               <h2>Price hikes detected</h2>
 
               <span className="ins-sec-sub">
-                We compare each subscription's price to what
-                we saw last time you visited
+                Flagged automatically when a Gmail or statement
+                re-scan finds a subscription charging more than
+                its last known price
               </span>
 
             </div>

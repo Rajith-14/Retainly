@@ -2935,6 +2935,17 @@ export default function Dashboard() {
       }
 
 
+      .sub-price-hike-note {
+        font-size: 11.5px;
+
+        font-weight: 700;
+
+        color: #8E251C;
+
+        margin-top: 6px;
+      }
+
+
 
       /* =====================================================
          ANALYTICS
@@ -4544,6 +4555,19 @@ export default function Dashboard() {
                         }
 
                       </span>
+
+                      {s.status === 'price-hike' &&
+                        s.previousAmount != null && (
+
+                        <div className="sub-price-hike-note">
+
+                          Price increased from{' '}
+                          {formatINR(s.previousAmount)}{' '}
+                          to {formatINR(s.amount)}
+
+                        </div>
+
+                      )}
 
                     </div>
 
