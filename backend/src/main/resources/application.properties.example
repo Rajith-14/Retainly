@@ -1,0 +1,74 @@
+spring.application.name=Retainly
+
+
+server.port=8080
+
+# JWT Configuration
+jwt.secret=REPLACE_WITH_A_LONG_RANDOM_BASE64_SECRET
+
+# 24 hours
+jwt.expiration=86400000
+
+
+# ===============================
+# MYSQL DATABASE
+# ===============================
+
+spring.datasource.url=jdbc:mysql://localhost:3306/retainly_db?useSSL=false&serverTimezone=UTC
+spring.datasource.username=REPLACE_ME
+spring.datasource.password=REPLACE_ME
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+
+# ===============================
+# JPA / HIBERNATE
+# ===============================
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+
+
+# ==========================================================
+# GOOGLE SIGN-IN / SHARED GOOGLE CREDENTIALS
+# ==========================================================
+
+spring.security.oauth2.client.registration.google.client-id=REPLACE_ME
+spring.security.oauth2.client.registration.google.client-secret=REPLACE_ME
+
+spring.security.oauth2.client.registration.google.scope=openid,profile,email
+spring.devtools.restart.enabled=false
+
+# ==========================================================
+# GMAIL OAUTH
+# ==========================================================
+
+gmail.oauth.redirect-uri=http://localhost:8080/api/gmail/callback
+
+
+# ==========================================================
+# FRONTEND
+# ==========================================================
+
+frontend.url=http://localhost:5173
+
+
+# ==========================================
+# EMAIL / SMTP
+# ==========================================
+
+spring.mail.host=smtp.gmail.com
+
+spring.mail.port=587
+
+spring.mail.username=REPLACE_ME
+
+spring.mail.password=REPLACE_ME
+
+spring.mail.properties.mail.smtp.auth=true
+
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+spring.mail.properties.mail.smtp.starttls.required=true
